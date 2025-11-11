@@ -1,0 +1,538 @@
+/*! Critical: Above-the-fold styles are inlined in HTML */
+:root {
+    --primary-bg: #0a0a0a;
+    --secondary-bg: #1a1a1a;
+    --primary-accent: #7b2cbf;
+    --secondary-accent: #5a189a;
+    --text-light: #ffffff;
+    --text-muted: #a0a0a0;
+    --transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* Optimized Reset */
+*, 
+*::before, 
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Optimize rendering */
+html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+}
+
+/* Focus styles for accessibility */
+:focus-visible {
+   box-shadow: 0 0 0 2px var(--primary-accent);
+}
+
+/* Screen reader only utility */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Base styles */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background-color: var(--primary-bg);
+    color: var(--text-light);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* Header Styles */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1rem 0;
+    z-index: 1000;
+    background-color: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(10px);
+    will-change: transform, opacity;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Optimize image rendering */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border: 0;
+}
+
+/* Optimize picture element */
+picture {
+    display: block;
+    line-height: 0;
+}
+
+/* Optimize buttons */
+button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Optimize links */
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:focus,
+a:hover {
+    color: var(--primary-accent);
+}
+
+/* Optimize lists */
+ul, ol {
+    list-style: none;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Menu Toggle with Cross Animation */
+.menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    z-index: 1001;
+    position: relative;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background-color: var(--text-light);
+    border-radius: 2px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.menu-toggle span:not(:last-child) {
+    margin-bottom: 5px;
+}
+
+/* Cross animation when menu is active */
+.menu-toggle.active span:first-child {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+    transform: translateX(20px);
+}
+
+.menu-toggle.active span:last-child {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+.nav-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    height: 100vh;
+    background-color: var(--primary-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: var(--transition);
+    z-index: 1000;
+}
+
+.nav-menu.active {
+    right: 0;
+}
+
+.nav-menu ul {
+    list-style: none;
+    text-align: center;
+}
+
+.nav-menu ul li {
+    margin: 2rem 0;
+}
+
+.nav-menu ul li a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 2rem;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.nav-menu ul li a:hover {
+    color: var(--primary-accent);
+}
+
+/* Hero Section */
+.hero {
+    display: flex;
+    min-height: 100vh;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+}
+
+.hero-left {
+    flex: 0 0 25%;
+    position: relative;
+    padding: 2rem;
+    z-index: 2;
+    margin-right: auto;
+}
+
+.hero-right {
+    flex: 0 0 25%;
+    position: relative;
+    padding: 2rem;
+    z-index: 2;
+    margin-left: auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 25%;
+}
+
+.doxo-overlay {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    font-size: 25vw;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.03);
+    line-height: 0.8;
+    z-index: 0;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.content {
+    position: relative;
+    z-index: 1;
+    max-width: 80%;
+}
+
+.new-release {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--primary-accent), var(--secondary-accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent; /* Fallback for older browsers */
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+}
+
+.description {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    max-width: 80%;
+}
+
+.discover-btn {
+    background: linear-gradient(90deg, var(--primary-accent), var(--secondary-accent));
+    color: var(--text-light);
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 30px;
+    display: inline-block;
+    text-align: center;
+    margin: 1rem auto;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: var(--transition);
+}
+
+.discover-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(122, 44, 191, 0.3);
+}
+
+/* Hero Right Section */
+.hero-right {
+    margin-top: 8%;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+/* Product display styles moved to product.css */
+
+.product-info {
+    position: relative;
+    z-index: 2;
+    max-width: 300px;
+    margin-left: auto;
+    margin-right: 5rem;
+}
+
+.product-info .logo {
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+}
+
+.tagline {
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* Product Gallery */
+.product-gallery {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 2.5rem;
+    position: relative;
+    padding: 0 10px;
+}
+
+.gallery-images {
+    height: 500px;
+    overflow-y: auto;
+    margin: 1rem 0;
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-accent) transparent;
+}
+
+.gallery-images::-webkit-scrollbar {
+    width: 4px;
+}
+
+.gallery-images::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.gallery-images::-webkit-scrollbar-thumb {
+    background-color: var(--primary-accent);
+    border-radius: 20px;
+}
+
+.gallery-item {
+    width: 120px;
+    height: 120px;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0.6;
+    margin: 8px 0;
+    position: relative;
+    background: rgba(30, 30, 30, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px); /* For Safari */
+    flex-shrink: 0;
+}
+
+.gallery-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.gallery-item:hover,
+.gallery-item.active {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 20px rgba(122, 44, 191, 0.3);
+    border-color: var(--primary-accent);
+}
+
+.gallery-item.active::before {
+    border-color: var(--primary-accent);
+}
+
+.gallery-thumbnail {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    object-position: center;
+}
+
+.gallery-item:hover .gallery-thumbnail {
+    transform: scale(1.1);
+}
+
+.nav-arrow {
+    background: none;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-light);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.nav-arrow:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .hero {
+        flex-direction: column;
+    }
+    
+    .hero-left, .hero-right {
+        width: 100%;
+        padding: 5rem 2rem;
+    }
+    
+    .doxo-overlay {
+        font-size: 30vw;
+    }
+    
+    .product-display {
+        position: relative;
+        width: 100%;
+        height: 60vh;
+        margin-bottom: 2rem;
+    }
+    
+    .product-info {
+        max-width: 100%;
+        margin: 0 auto;
+        text-align: center;
+    }
+    
+    .content {
+        max-width: 100%;
+        text-align: center;
+    }
+    
+    .description {
+        max-width: 100%;
+        margin: 0 auto 2rem;
+    }
+    
+    .discover-btn {
+        margin: 0 auto;
+    }
+    
+    .product-gallery {
+        flex-direction: row;
+        justify-content: center;
+    }
+    
+    .gallery-images {
+        flex-direction: row;
+        height: auto;
+        max-width: 100%;
+        overflow-x: auto;
+        padding: 1rem 0;
+    }
+    
+    .nav-arrow {
+        margin: 0 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .doxo-overlay {
+        font-size: 40vw;
+    }
+    
+    .hero-left, .hero-right {
+        padding: 5rem 1rem;
+    }
+    
+    .product-gallery {
+        flex-wrap: wrap;
+    }
+    
+    .gallery-item {
+        width: 60px;
+        height: 80px;
+    }
+}

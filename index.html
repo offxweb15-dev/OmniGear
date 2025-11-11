@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmniGear - Futuristic Techwear & Streetwear</title>
+    <meta name="description" content="Discover OmniGear - Where cutting-edge technology meets urban fashion. High-performance techwear for the modern explorer.">
+    <meta name="keywords" content="techwear, futuristic fashion, OmniGear, streetwear, performance apparel">
+    <meta name="author" content="OmniGear">
+    
+    <!-- Preconnect to external domains -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="css/style.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" href="css/mobile.css" as="style" media="screen and (max-width: 767px)" onload="this.onload=null;this.rel='stylesheet'">
+    
+    <!-- Load non-critical CSS asynchronously -->
+    <link rel="stylesheet" href="css/product.css" media="print" onload="this.media='all'">
+    
+    <!-- Load Font Awesome with proper attributes -->
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <!-- Inline critical CSS -->
+    <style>
+        /* Critical CSS - Above the fold styles */
+        :root {
+            --primary-bg: #0a0a0a;
+            --text-light: #ffffff;
+        }
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            background: var(--primary-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem 0;
+            z-index: 1000;
+            background-color: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "DOXO Collection",
+        "description": "Futuristic streetwear combining modern design with advanced technology",
+        "brand": {
+            "@type": "Brand",
+            "name": "OmniGear"
+        },
+        "offers": {
+            "@type": "Offer",
+            "priceCurrency": "USD",
+            "price": "299.99",
+            "availability": "https://schema.org/InStock"
+        }
+    }
+    </script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="container">
+            <h1 class="logo" aria-label="OmniGear">OmniGear</h1>
+            <button class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="main-navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav id="main-navigation" class="nav-menu" role="navigation" aria-label="Main">
+                <ul>
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#collection" class="nav-link">Collection</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <section class="hero" id="main-content">
+            <div class="hero-left">
+                <div class="doxo-overlay" aria-hidden="true">DOXO</div>
+                <div class="content">
+                    <span class="new-release">OMNIGEAR COLLECTION</span>
+                    <h2 class="sr-only">DOXO Collection</h2>
+                    <p class="description">This is concept art using artificial technology & Photoshop.</p>
+                    <button class="discover-btn" aria-label="Discover the DOXO collection">
+                        Discover <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="product-display">
+                    <img src="images/products/main.png" 
+                         alt="DOXO Collection - Futuristic Purple Jacket with glowing tech details" 
+                         class="main-product"
+                         width="500"
+                         height="500"
+                         loading="eager"
+                         fetchpriority="high"
+                         decoding="async">
+                </div>
+                <div class="product-info">
+                    <div class="logo" aria-hidden="true">OmniGear</div>
+                    <p class="tagline">A combination of modern streetwear with advanced technological wearables, for a unique style.</p>
+                    <button class="discover-btn" aria-label="Shop the collection">
+                        Discover <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </button>
+                    
+                    <div class="product-gallery">
+                        <button class="nav-arrow up" aria-label="Previous product view">
+                            <span class="sr-only">Previous</span>
+                            <i class="fas fa-chevron-up" aria-hidden="true"></i>
+                        </button>
+                        <div class="gallery-images">
+                            <div class="gallery-item active">
+                                <img src="images/products/img1.png" 
+                                     alt="DOXO Jacket - Front View" 
+                                     class="gallery-thumbnail"
+                                     width="219"
+                                     height="219"
+                                     loading="lazy"
+                                     decoding="async">
+                            </div>
+                            <div class="gallery-item">
+                                <img src="images/products/img2.png" 
+                                     alt="DOXO Jacket - Side View" 
+                                     class="gallery-thumbnail"
+                                     width="219"
+                                     height="219"
+                                     loading="lazy"
+                                     decoding="async">
+                            </div>
+                            <div class="gallery-item">
+                                <img src="images/products/img3.png" 
+                                     alt="DOXO Jacket - Detail View" 
+                                     class="gallery-thumbnail"
+                                     width="219"
+                                     height="219"
+                                     loading="lazy"
+                                     decoding="async">
+                            </div>
+                            <div class="gallery-item">
+                                <img src="images/products/img4.png" 
+                                     alt="DOXO Jacket - Back View" 
+                                     class="gallery-thumbnail"
+                                     width="219"
+                                     height="219"
+                                     loading="lazy"
+                                     decoding="async">
+                            </div>
+                        </div>
+                        <button class="nav-arrow down" aria-label="Next product view">
+                            <span class="sr-only">Next</span>
+                            <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Load non-critical JavaScript with defer -->
+    <script src="js/script.js" defer></script>
+    <!-- Load WebP polyfill for older browsers -->
+    <script>
+    // Load WebP polyfill only if needed
+    (function() {
+        var webp = new Image();
+        webp.onload = webp.onerror = function() {
+            if (webp.height !== 2) {
+                var sc = document.createElement('script');
+                sc.src = 'https://cdn.jsdelivr.net/npm/webp-hero@0.0.2/dist-cjs/polyfills.js';
+                sc.onload = function() {
+                    var webpMachine = new webpHero.WebpMachine({webpSupport: false});
+                    webpMachine.polyfillDocument();
+                };
+                document.head.appendChild(sc);
+            }
+        };
+        webp.src = 'data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACyAgCdASoCAAIALmk0mk0iIiIiIgBoSygABc6WWgAA/veff/0PP8bA//LwYAAA';
+    })();
+    </script>
+</body>
+</html>

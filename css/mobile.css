@@ -1,0 +1,339 @@
+/* Mobile-first responsive styles */
+/* Base mobile styles (applied to all screens) */
+:root {
+    --header-height: 60px;
+    --gutter: 1rem;
+}
+
+/* Optimize touch targets */
+button, 
+[role="button"],
+input[type="submit"],
+input[type="button"] {
+    min-height: 44px;
+    min-width: 44px;
+}
+
+/* Optimize tap targets for mobile */
+@media (hover: none) {
+    button, 
+    [role="button"],
+    input[type="submit"],
+    input[type="button"] {
+        -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+        touch-action: manipulation;
+    }
+}
+
+/* Mobile breakpoint */
+@media screen and (max-width: 767px) {
+    /* Optimized base styles */
+    html, body {
+        overflow-x: hidden;
+        width: 100%;
+        -webkit-text-size-adjust: 100%;
+        -ms-text-size-adjust: 100%;
+    }
+
+    /* Header */
+    .header {
+        padding: 0.8rem 1rem;
+        position: fixed;
+        width: 100%;
+        background: rgba(10, 10, 10, 0.9);
+        z-index: 1000;
+    }
+
+    .logo {
+        font-size: 1.2rem;
+        z-index: 1001;
+    }
+
+    /* Main Product Section */
+    .hero {
+        flex-direction: column;
+        padding: 70px 1rem 1rem;
+        min-height: 100vh;
+        box-sizing: border-box;
+    }
+
+    /* Product Display - Larger and Centered */
+    .product-display {
+        position: relative;
+        width: 100%;
+        height: 60vh;
+        min-height: 350px;
+        max-height: 60vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0 auto 1rem;
+        padding: 0 var(--gutter);
+        box-sizing: border-box;
+        overflow: hidden;
+        will-change: transform, opacity;
+    }
+    
+    /* Main product image styles */
+    .main-product {
+        width: auto;
+        height: 90%;
+        max-width: 90%;
+        max-height: 90%;
+        object-fit: contain;
+        object-position: center;
+        filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.4));
+        margin: 0 auto;
+        padding: 0;
+        display: block;
+        transform: scale(1);
+        transition: transform 0.3s ease;
+        will-change: transform, opacity;
+    }
+
+    /* DOXO Overlay */
+    .doxo-overlay {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 35vw;
+        font-weight: 900;
+        color: rgba(255, 255, 255, 0.1);
+        line-height: 1;
+        z-index: 0;
+        pointer-events: none;
+        white-space: nowrap;
+        opacity: 0.8;
+    }
+
+    /* Product Info */
+    .product-info {
+        width: 100%;
+        padding: 1rem;
+        text-align: left;
+        margin: 1rem 0;
+        box-sizing: border-box;
+    }
+
+    .product-info .logo {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+
+    .tagline {
+        font-size: 1rem;
+        margin: 1rem 0;
+        line-height: 1.4;
+    }
+
+    /* Gallery */
+    .product-gallery {
+        width: 100%;
+        margin: 1.5rem 0;
+        overflow: hidden;
+    }
+
+    .gallery-images {
+        display: flex;
+        gap: 1rem;
+        overflow-x: auto;
+        padding: 0.5rem 1rem;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; /* Firefox */
+    }
+
+    .gallery-images::-webkit-scrollbar {
+        display: none; /* Hide scrollbar for Chrome/Safari */
+    }
+
+    .gallery-item {
+        flex: 0 0 auto;
+        width: 100px;
+        height: 100px;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 2px solid transparent;
+        transition: border-color 0.3s ease;
+    }
+
+    .gallery-item.active {
+        border-color: var(--primary-accent);
+    }
+
+    .gallery-thumbnail {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* Buttons */
+    .discover-btn {
+        width: 100%;
+        max-width: 300px;
+        padding: 1rem 2rem;
+        margin: 1rem auto;
+        display: block;
+        text-align: center;
+    }
+
+    /* Adjust for different screen heights */
+    @media (max-height: 700px) {
+        .product-display {
+            height: 50vh;
+            min-height: 300px;
+        }
+    }
+
+    /* Tablet breakpoint */
+    @media (min-width: 768px) and (max-width: 1024px) {
+        .product-display {
+            width: 90%;
+            height: 110%;
+        }
+    }
+    
+    @media (max-width: 400px) {
+        .main-product {
+            height: 85%;
+            max-width: 95%;
+        }
+        
+        .doxo-overlay {
+            font-size: 40vw;
+        }
+    }
+
+    .main-product:hover {
+        transform: scale(1.02);
+    }
+
+    /* Rest of the mobile styles */
+    /* Base adjustments */
+    .container {
+        padding: 0 1rem;
+    }
+
+    /* Header adjustments */
+    .header {
+        padding: 1rem 0;
+    }
+
+    .logo {
+        font-size: 1.2rem;
+    }
+
+    /* Hero section - stack layout */
+    .hero {
+        flex-direction: column;
+        padding: 80px 1rem 2rem;
+        min-height: auto;
+    }
+
+    .hero-left,
+    .hero-right {
+        flex: 1 1 100%;
+        width: 100%;
+        padding: 1rem 0;
+        margin: 0;
+        text-align: center;
+    }
+
+    /* DOXO overlay */
+    .doxo-overlay {
+        position: static;
+        transform: none;
+        font-size: 15vw;
+        text-align: center;
+        margin: 1rem 0;
+        line-height: 1;
+        opacity: 0.8;
+    }
+
+    /* Content adjustments */
+    .content {
+        max-width: 100%;
+        text-align: center;
+        margin: 1rem 0;
+    }
+
+    .description {
+        max-width: 100%;
+        font-size: 1rem;
+        margin: 1rem 0;
+    }
+
+    .new-release {
+        font-size: 1rem;
+        margin-bottom: 0.5rem;
+    }
+
+    /* Product display - using the styles defined at the top */
+
+    /* Product info */
+    .product-info {
+        text-align: center;
+        margin-top: 1rem;
+    }
+
+        .main-product:hover {
+            transform: scale(1.02);
+        }
+
+        /* Rest of the mobile styles */
+        /* Base adjustments */
+        .container {
+            padding: 0 1rem;
+        }
+
+        /* Header adjustments */
+        .header {
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+        }
+
+        /* Hero section - stack layout */
+        .hero {
+            flex-direction: column;
+            padding: 80px 1rem 2rem;
+            min-height: auto;
+        }
+       
+
+    .gallery-thumbnail {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 8px;
+        transition: transform 0.3s ease;
+    }
+
+    .gallery-item.active .gallery-thumbnail {
+        border: 2px solid var(--primary-accent);
+        transform: scale(1.05);
+    }
+
+    /* Hide desktop navigation arrows */
+    .nav-arrow {
+        display: none;
+    }
+
+    /* Navigation menu */
+    .nav-menu ul li a {
+        font-size: 1.5rem;
+    }
+
+    /* Hide scrollbar for gallery but keep functionality */
+    .gallery-images::-webkit-scrollbar {
+        display: none;
+    }
+
+    .gallery-images {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+}

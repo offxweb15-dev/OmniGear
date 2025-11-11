@@ -1,0 +1,61 @@
+/* Product Display Styles */
+@keyframes float {
+    0%, 100% {
+        transform: translate3d(-50%, -50%, 0) rotateX(0deg) rotateY(0deg);
+    }
+    25% {
+        transform: translate3d(-50%, -51%, 0) rotateX(1deg) rotateY(1deg);
+    }
+    50% {
+        transform: translate3d(-51%, -50%, 0) rotateX(-1deg) rotateY(-1deg);
+    }
+    75% {
+        transform: translate3d(-49%, -51%, 0) rotateX(1deg) rotateY(-1deg);
+    }
+}
+
+.product-display {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform-style: preserve-3d;
+    height: 100vh;
+    width: 100vw;
+    z-index: 1;
+    pointer-events: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 100%;
+    overflow: hidden;
+    will-change: transform;
+    transition: transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+    animation: float 8s ease-in-out infinite;
+    perspective: 2000px;
+}
+
+.main-product {
+    width: auto;
+    height: 100%;
+    max-height: 90vh;
+    max-width: 90vw;
+    object-fit: contain;
+    object-position: center;
+    transition: transform 0.5s ease-in-out;
+    will-change: transform;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+    margin-top: 2.5%;
+}
+
+/* Hover effect on main product */
+.product-display:hover {
+    animation: float 4s ease-in-out infinite;
+}
+
+.product-display:hover .main-product {
+    transform: translateZ(80px) scale(1.03);
+    filter: 
+        drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5))
+        drop-shadow(0 0 60px rgba(123, 44, 191, 0.3));
+}
+
